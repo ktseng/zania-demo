@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.14"
+      - run: uv sync --locked --project api
+      - run: make -C api check
+      - run: make -C api audit
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --prefix site
+      - run: npx playwright install --with-deps --only-shell chromium
+        working-directory: site
+      - run: make -C site check
+      - run: make -C site audit
+
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build and check the site and API without calling a model
+        run: |
+          echo 'LLM_API_KEY=ci-placeholder' > api/.env
+          docker compose up --build --wait --wait-timeout 90
+          curl -fsS http://127.0.0.1:3000/health/ready
+          curl -fsS http://127.0.0.1:3000/api/embedding-options
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down --volumes

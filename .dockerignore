@@ -1,0 +1,20 @@
+# Only the files needed by the two builds enter the Docker context.
+**
+!api/
+!api/pyproject.toml
+!api/uv.lock
+!api/app/
+!api/app/**/*.py
+!examples/
+!examples/questions.json
+!examples/security.pdf
+!site/
+!site/package*.json
+!site/tsconfig.json
+!site/vite.config.ts
+!site/index.html
+!site/nginx.conf
+!site/src/**
+!site/public/**
+**/.env*
+**/__pycache__/

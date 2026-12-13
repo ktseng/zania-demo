@@ -1,0 +1,52 @@
+# Local configuration and credentials
+.env*
+*.env
+!/api/.env.example
+.npmrc
+.netrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets/
+
+# Local documents, vector storage and exports
+/data/
+/uploads/
+*.sqlite*
+*.db
+*.pdf
+!/examples/security.pdf
+*.csv
+*.xlsx
+answers.json
+*.mp4
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+
+# Frontend builds and browser test output
+node_modules/
+dist/
+*.tsbuildinfo
+/site/test-results/
+/site/playwright-report/
+coverage/
+
+# Editor and temporary files
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.tmp
+*.swp
+*~

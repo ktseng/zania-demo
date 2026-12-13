@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["src/**/*.{ts,tsx}", "tests/**/*.ts", "*.ts"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 108 },
+  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "correctness": { "useExhaustiveDependencies": "error", "useHookAtTopLevel": "error" }
+    }
+  }
+}

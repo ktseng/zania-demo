@@ -1,0 +1,18 @@
+[
+  {
+    "section": "Incident response",
+    "policy": "Cedarline notifies affected customers when an investigation confirms unauthorized access to customer data or a material disruption of their systems. The incident commander must escalate suspected breaches to the internal security team within one hour. This internal target does not apply to customer notifications."
+  },
+  {
+    "section": "Third-party processing",
+    "policy": "Cedarline uses Amazon Web Services (AWS) to store and process customer names, work email addresses and account IDs. AWS handles encrypted production data and backups under a data processing agreement. Cedarline does not sell personal information."
+  },
+  {
+    "section": "Hosting and recovery",
+    "policy": "Amazon Web Services (AWS) is the sole cloud hosting provider. Production runs in US East (N. Virginia, us-east-1). Encrypted backup copies are replicated nightly to US West (Oregon, us-west-2). Backups are retained for 30 days."
+  },
+  {
+    "section": "Integration catalog",
+    "policy": "Customers may connect their own Microsoft Azure and Google Cloud accounts to import asset inventories. These optional connectors do not host any part of the Cedarline service."
+  }
+]
